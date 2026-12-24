@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>root-access-mobile</Name>
+  <Repository>ghcr.io/eisean2/root-access-mobile:latest</Repository>
+  <Registry>https://github.com/eisean2/root-access-mobile/pkgs/container/root-access-mobile</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/eisean2/root-access-mobile/issues</Support>
+  <Project>https://github.com/eisean2/root-access-mobile</Project>
+  <ReadMe>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/README.md</ReadMe>
+  <Overview>Run your Unraid server from your phone, tablet or computer. Update containers one at a time or all at once, read their logs, and see live CPU and memory for each one. Get alerts on your phone for Unraid warnings and stopped containers. Check disks, disk health, shares, temperatures and system logs, control VMs and run parity checks. It uses your home address at home and your web address when you are away. Setup takes one setting, your Unraid address. Then open the app and it walks you through the rest. Alerts need an https address. This is a community app and is not made by Unraid.</Overview>
+  <Category>Tools:Utilities</Category>
+  <ExtraSearchTerms>mobile phone dashboard iphone android monitor alerts notifications docker updates logs</ExtraSearchTerms>
+  <License>MIT</License>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/templates/root-access-mobile.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/icon.png</Icon>
+  <MinVer>7.3.2</MinVer>
+  <Screenshot>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/screenshots/home.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/screenshots/docker.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/screenshots/container.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/screenshots/alerts.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/eisean2/root-access-mobile/main/screenshots/setup.png</Screenshot>
+  <Config Name="Web port" Target="8080" Default="8891" Mode="tcp" Description="You open this app at http://YOUR-SERVER-IP:8891. Change it only if another app already uses 8891." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Unraid address" Target="UNRAID_URL" Default="" Mode="" Description="The address you type to open Unraid at home. Copy it from your browser, up to the end of the number or port. Use the IP, not a name like tower.local. Example: https://192.168.1.10 or http://192.168.1.10:8080" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Unraid web address" Target="PUBLIC_URL" Default="" Mode="" Description="Optional, leave empty if unsure. The address you type to open Unraid when you are away from home. This is Unraid's address, not this app's. Example: https://tower.example.com" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Protected containers" Target="PROTECTED_CONTAINERS" Default="" Mode="" Description="Optional. Names separated by commas. Update all skips these, and stopping one shows an extra warning. List what this app needs to stay reachable, such as your reverse proxy." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Settings folder" Target="/config" Default="/mnt/user/appdata/root-access-mobile" Mode="rw" Description="Keeps the web addresses you set for your containers, and your alert settings." Type="Path" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Home networks" Target="HOME_NETWORKS" Default="192.168.0.0/16,10.0.0.0/8,fc00::/7" Mode="" Description="Visitors from these networks get home addresses. Everyone else gets web addresses." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="172.16.0.0/12" Mode="" Description="Where your reverse proxy runs. The default covers Docker networks. If your proxy is on another machine, add its IP, or outside visitors will look like they are at home." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Network interface" Target="NETWORK_INTERFACE" Default="" Mode="" Description="Optional. The interface shown as network speed. When empty, the app uses bond0, br0 or eth0." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Verify certificate" Target="VERIFY_CERTIFICATE" Default="false|true" Mode="" Description="Turn on only if the Unraid address has a trusted certificate." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID to run as." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID to run as." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

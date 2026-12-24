@@ -1,0 +1,36 @@
+name: Image
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'templates/**', 'ca_profile.xml']
+  schedule:
+    - cron: '17 5 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        run: |
+          docker build --pull \
+            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+            --label org.opencontainers.image.licenses=MIT \
+            -t "$IMAGE:latest" -t "$IMAGE:sha-${GITHUB_SHA::7}" .
+      - name: Check that it starts
+        run: |
+          docker run -d --name app -p 8080:8080 -e UNRAID_URL=https://192.0.2.1 "$IMAGE:latest"
+          sleep 3
+          docker logs app
+          curl -fsS http://127.0.0.1:8080/where
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'Root Access Mobile'
+          docker exec app /root-access-mobile health
+      - name: Publish
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push --all-tags "$IMAGE"
