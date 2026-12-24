@@ -502,6 +502,7 @@ func main() {
 		os.Chown(s.dir, uid, gid)
 		os.Chown(s.file(), uid, gid)
 		os.Chown(s.watch.file, uid, gid)
+		os.Chown(s.storageFile(), uid, gid)
 		for _, err := range []error{syscall.Setgroups(nil), syscall.Setgid(gid), syscall.Setuid(uid)} {
 			if err != nil {
 				log.Fatalf("Can't switch to user %d:%d: %v", uid, gid, err)
@@ -509,6 +510,7 @@ func main() {
 		}
 	}
 	go s.keepWatch()
+	go s.keepStorage()
 	log.Printf("Listening on %s, Unraid at %s", addr, s.unraid)
 	log.Fatal((&http.Server{Addr: addr, Handler: s.routes(), ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute}).ListenAndServe())
 }

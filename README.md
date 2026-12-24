@@ -142,6 +142,8 @@ Only the first one is required.
 
 Web addresses you set in the app are saved in `/config/addresses.json`.
 
+While alerts are on, the app also saves how full each disk is once a day, in `/config/storage.jsonl`. A later version will use it to estimate when you'll run out of space. It stays on your server.
+
 ## Security
 
 - If you turn on alerts, the server keeps a copy of that device's key in `push.json` in the settings folder, readable only by the app's user. It's removed when the last device turns alerts off.
